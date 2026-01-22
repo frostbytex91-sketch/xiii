@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - PAU LOH INVESTMENTS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDK (compat version for simpler GitHub Pages use) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+<nav>
+    <div class="logo">PAU LOH</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="info.html">Info</a></li>
+        <li><a href="#" id="logout-btn">Logout</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>Your Dashboard</h1>
+    <p>Manage properties and calculate total value.</p>
+</header>
+
+<section id="dashboard">
+    <h2>Add Property</h2>
+    <form id="property-form">
+        <label>Property Name:</label><br>
+        <input type="text" id="property-name" required><br>
+        <label>Property Value:</label><br>
+        <input type="number" id="property-value" required><br>
+        <button type="submit">Add Property</button>
+    </form>
+
+    <h3>Your Properties:</h3>
+    <ul id="property-list"></ul>
+    <p><strong>Total Value: </strong><span id="total-value">0</span></p>
+</section>
+
+<footer>
+    <p>© 2026 PAU LOH INVESTMENTS. All rights reserved.</p>
+</footer>
+
+<script>
+    // Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyBDlZSuLceqXgXdfqhA163t97JY9NmeJm8",
+        authDomain: "paul-projrct.firebaseapp.com",
+        projectId: "paul-projrct",
+        storageBucket: "paul-projrct.appspot.com",
+        messagingSenderId: "733206126359",
+        appId: "1:733206126359:web:58a2c40540d13801ef2152"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // Protect dashboard
+    auth.onAuthStateChanged(user => {
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+    });
+
+    // Logout button
+    document.getElementById('logout-btn').addEventListener('click', () => {
+        auth.signOut().then(() => {
+            window.location.href = 'login.html';
+        });
+    });
+
+    // Property manager
+    const form = document.getElementById('property-form');
+    const list = document.getElementById('property-list');
+    const totalValueEl = document.getElementById('total-value');
+    let total = 0;
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('property-name').value;
+        const value = parseFloat(document.getElementById('property-value').value);
+        if (name && !isNaN(value)) {
+            const li = document.createElement('li');
+            li.textContent = `${name}: $${value}`;
+            list.appendChild(li);
+            total += value;
+            totalValueEl.textContent = `$${total}`;
+            form.reset();
+        }
+    });
+</script>
+
+</body>
+</html>

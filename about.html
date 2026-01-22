@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - PAU LOH INVESTMENTS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase Modular SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDlZSuLceqXgXdfqhA163t97JY9NmeJm8",
+            authDomain: "paul-projrct.firebaseapp.com",
+            projectId: "paul-projrct",
+            storageBucket: "paul-projrct.firebasestorage.app",
+            messagingSenderId: "733206126359",
+            appId: "1:733206126359:web:58a2c40540d13801ef2152"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Firewall: redirect if user is not logged in
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">PAU LOH</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="info.html">Info</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero">
+    <h1>About PAU LOH INVESTMENTS</h1>
+    <p>Learn more about the owner and our mission.</p>
+</header>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+    <h2>About the Owner</h2>
+    <p>
+        My name is Pau Loh. I created PAU LOH Investments to provide a professional, simple platform to manage property investments and evaluate their total value.
+    </p>
+    <p>Email: paulohinvestments@email.com</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 PAU LOH INVESTMENTS. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
